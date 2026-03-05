@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+  <root>
+    <mxCell id="0" />
+    <mxCell id="1" parent="0" />
+
+    <!-- Title -->
+    <mxCell id="title" value="Database Schema — Memory Chat" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=22;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="200" y="5" width="1300" height="35" as="geometry" />
+    </mxCell>
+
+    <!-- Zone backgrounds -->
+    <mxCell id="zone_app" value="App Tables  (Alembic-managed)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontSize=13;fontStyle=1;opacity=60;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+      <mxGeometry x="10" y="45" width="760" height="800" as="geometry" />
+    </mxCell>
+    <mxCell id="zone_lg" value="LangGraph Checkpoint Tables  (setup()-managed — never include in Alembic)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;verticalAlign=top;fontSize=13;fontStyle=1;opacity=60;align=left;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+      <mxGeometry x="780" y="45" width="860" height="800" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: app_users  x=30 y=100 w=280 h=170 -->
+    <mxCell id="t_users" value="app_users" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="30" y="100" width="280" height="170" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r1" value="&#9670; PK   id   TEXT" style="text;strokeColor=#6c8ebf;fillColor=#eff7ff;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_users">
+      <mxGeometry y="26" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r2" value="&#9671; UQ  google_sub   TEXT" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_users">
+      <mxGeometry y="50" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r3" value="        email   TEXT" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_users">
+      <mxGeometry y="74" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r4" value="        name   TEXT" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_users">
+      <mxGeometry y="98" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r5" value="        picture   TEXT  nullable" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_users">
+      <mxGeometry y="122" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="u_r6" value="        created_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_users">
+      <mxGeometry y="146" width="280" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: app_threads  x=30 y=390 w=280 h=146 -->
+    <mxCell id="t_threads" value="app_threads" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="30" y="390" width="280" height="146" as="geometry" />
+    </mxCell>
+    <mxCell id="th_r1" value="&#9670; PK   id   TEXT" style="text;strokeColor=#6c8ebf;fillColor=#eff7ff;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_threads">
+      <mxGeometry y="26" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="th_r2" value="&#9672; FK   user_id   TEXT  -&gt; app_users" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=2;" vertex="1" parent="t_threads">
+      <mxGeometry y="50" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="th_r3" value="        title   TEXT" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_threads">
+      <mxGeometry y="74" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="th_r4" value="        created_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_threads">
+      <mxGeometry y="98" width="280" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="th_r5" value="        updated_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_threads">
+      <mxGeometry y="122" width="280" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: app_folders  x=390 y=100 w=340 h=194 -->
+    <mxCell id="t_folders" value="app_folders" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="390" y="100" width="340" height="194" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r1" value="&#9670; PK   id   TEXT" style="text;strokeColor=#6c8ebf;fillColor=#eff7ff;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_folders">
+      <mxGeometry y="26" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r2" value="&#9672; FK   user_id   TEXT  -&gt; app_users" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=2;" vertex="1" parent="t_folders">
+      <mxGeometry y="50" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r3" value="        name   TEXT" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_folders">
+      <mxGeometry y="74" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r4" value="        color   TEXT  nullable" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_folders">
+      <mxGeometry y="98" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r5" value="        created_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_folders">
+      <mxGeometry y="122" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r6" value="        updated_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_folders">
+      <mxGeometry y="146" width="340" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="f_r7" value="        deleted_at   TIMESTAMPTZ  (soft delete)" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_folders">
+      <mxGeometry y="170" width="340" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: app_folder_threads  x=190 y=650 w=370 h=170 -->
+    <mxCell id="t_aft" value="app_folder_threads" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="190" y="650" width="370" height="170" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r1" value="&#9670; PK   id   TEXT" style="text;strokeColor=#6c8ebf;fillColor=#eff7ff;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_aft">
+      <mxGeometry y="26" width="370" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r2" value="&#9672; FK   folder_id   TEXT  -&gt; app_folders" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=2;" vertex="1" parent="t_aft">
+      <mxGeometry y="50" width="370" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r3" value="&#9672; FK   thread_id   TEXT  -&gt; app_threads" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=2;" vertex="1" parent="t_aft">
+      <mxGeometry y="74" width="370" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r4" value="&#9672; FK   user_id   TEXT  -&gt; app_users" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=2;" vertex="1" parent="t_aft">
+      <mxGeometry y="98" width="370" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r5" value="        added_at   TIMESTAMPTZ" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_aft">
+      <mxGeometry y="122" width="370" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="aft_r6" value="        removed_at   TIMESTAMPTZ  (soft remove)" style="text;strokeColor=#6c8ebf;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_aft">
+      <mxGeometry y="146" width="370" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: checkpoints  x=800 y=100 w=360 h=146 -->
+    <mxCell id="t_cp" value="checkpoints" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="800" y="100" width="360" height="146" as="geometry" />
+    </mxCell>
+    <mxCell id="cp_r1" value="&#9670; PK   thread_id   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cp">
+      <mxGeometry y="26" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cp_r2" value="&#9670; PK   checkpoint_ns   TEXT  default ''" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cp">
+      <mxGeometry y="50" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cp_r3" value="        type   TEXT  nullable" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cp">
+      <mxGeometry y="74" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cp_r4" value="        checkpoint   JSONB  (full graph state)" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cp">
+      <mxGeometry y="98" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cp_r5" value="        metadata   JSONB  default {}" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cp">
+      <mxGeometry y="122" width="360" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: checkpoint_blobs  x=800 y=330 w=360 h=146 -->
+    <mxCell id="t_cpb" value="checkpoint_blobs" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="800" y="330" width="360" height="146" as="geometry" />
+    </mxCell>
+    <mxCell id="cpb_r1" value="&#9670; PK   thread_id   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpb">
+      <mxGeometry y="26" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpb_r2" value="&#9670; PK   checkpoint_ns   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpb">
+      <mxGeometry y="50" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpb_r3" value="&#9670; PK   channel   TEXT  (state channel name)" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpb">
+      <mxGeometry y="74" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpb_r4" value="        type   TEXT  (serializer)" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpb">
+      <mxGeometry y="98" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpb_r5" value="        blob   BYTEA  (serialized value)" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpb">
+      <mxGeometry y="122" width="360" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: checkpoint_writes  x=800 y=560 w=360 h=242 -->
+    <mxCell id="t_cpw" value="checkpoint_writes  (WAL)" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="800" y="560" width="360" height="242" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r1" value="&#9670; PK   thread_id   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpw">
+      <mxGeometry y="26" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r2" value="&#9670; PK   checkpoint_ns   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpw">
+      <mxGeometry y="50" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r3" value="&#9670; PK   checkpoint_id   TEXT  (version token)" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpw">
+      <mxGeometry y="74" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r4" value="&#9670; PK   task_id   TEXT" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpw">
+      <mxGeometry y="98" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r5" value="&#9670; PK   idx   INTEGER" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpw">
+      <mxGeometry y="122" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r6" value="        channel   TEXT" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpw">
+      <mxGeometry y="146" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r7" value="        type   TEXT  nullable" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpw">
+      <mxGeometry y="170" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r8" value="        blob   BYTEA  (pending write)" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpw">
+      <mxGeometry y="194" width="360" height="24" as="geometry" />
+    </mxCell>
+    <mxCell id="cpw_r9" value="        task_path   TEXT  default ''" style="text;strokeColor=#d6b656;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;" vertex="1" parent="t_cpw">
+      <mxGeometry y="218" width="360" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- TABLE: checkpoint_migrations  x=1240 y=100 w=300 h=50 -->
+    <mxCell id="t_cpm" value="checkpoint_migrations" style="swimlane;fontStyle=1;align=center;startSize=26;container=1;collapsible=0;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=13;" vertex="1" parent="1">
+      <mxGeometry x="1240" y="100" width="300" height="50" as="geometry" />
+    </mxCell>
+    <mxCell id="cpm_r1" value="&#9670; PK   v   INTEGER  (applied migration #)" style="text;strokeColor=#d6b656;fillColor=#fffde7;align=left;verticalAlign=middle;spacingLeft=6;fontSize=11;fontStyle=1;" vertex="1" parent="t_cpm">
+      <mxGeometry y="26" width="300" height="24" as="geometry" />
+    </mxCell>
+
+    <!-- RELATIONSHIPS: enforced FK (solid blue, ERone/ERmany) -->
+
+    <!-- app_users 1-N app_threads -->
+    <mxCell id="e_ut" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=10;" edge="1" source="t_users" target="t_threads" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_users 1-N app_folders -->
+    <mxCell id="e_uf" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=10;" edge="1" source="t_users" target="t_folders" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_users 1-N app_folder_threads -->
+    <mxCell id="e_ua" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=10;" edge="1" source="t_users" target="t_aft" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_threads 1-N app_folder_threads -->
+    <mxCell id="e_ta" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=10;" edge="1" source="t_threads" target="t_aft" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_folders 1-N app_folder_threads -->
+    <mxCell id="e_fa" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;endArrow=ERmany;endFill=0;startArrow=ERone;startFill=0;strokeColor=#6c8ebf;fontColor=#6c8ebf;fontSize=10;" edge="1" source="t_folders" target="t_aft" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- LOGICAL references: app_threads.id used as thread_id in checkpoint tables (dashed red) -->
+
+    <!-- app_threads --> checkpoints -->
+    <mxCell id="e_tc" value="thread_id (logical)" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;startArrow=none;strokeColor=#b85450;fontColor=#b85450;fontSize=10;strokeWidth=1;" edge="1" source="t_threads" target="t_cp" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_threads --> checkpoint_blobs -->
+    <mxCell id="e_tcb" value="thread_id (logical)" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;startArrow=none;strokeColor=#b85450;fontColor=#b85450;fontSize=10;strokeWidth=1;" edge="1" source="t_threads" target="t_cpb" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- app_threads --> checkpoint_writes -->
+    <mxCell id="e_tcw" value="thread_id (logical)" style="rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;endArrow=open;endFill=0;startArrow=none;strokeColor=#b85450;fontColor=#b85450;fontSize=10;strokeWidth=1;" edge="1" source="t_threads" target="t_cpw" parent="1">
+      <mxGeometry relative="1" as="geometry" />
+    </mxCell>
+
+    <!-- Legend -->
+    <mxCell id="leg_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;opacity=60;" vertex="1" parent="1">
+      <mxGeometry x="800" y="855" width="530" height="95" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+      <mxGeometry x="815" y="860" width="80" height="20" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_pk" value="&#9670; PK = Primary Key" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="815" y="882" width="180" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_fk" value="&#9672; FK = Foreign Key  (italic)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontStyle=2;" vertex="1" parent="1">
+      <mxGeometry x="815" y="902" width="200" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_uq" value="&#9671; UQ = Unique" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="815" y="922" width="180" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_solid" value="Solid arrow = enforced FK constraint" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#6c8ebf;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="882" width="290" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_dash" value="Dashed arrow = logical reference only (no DB FK)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#b85450;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="902" width="300" height="18" as="geometry" />
+    </mxCell>
+    <mxCell id="leg_soft" value="deleted_at / removed_at = soft delete columns" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+      <mxGeometry x="1020" y="922" width="300" height="18" as="geometry" />
+    </mxCell>
+
+  </root>
+</mxGraphModel>
